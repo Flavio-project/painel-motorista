@@ -19,12 +19,12 @@ import { getStorage, ref, uploadBytesResumable } from "https://www.gstatic.com/f
 
 // Suas credenciais do Firebase.
 const firebaseConfig = {
-    apiKey: "AIzaSyDs6inXCvQiC53hz3hjTgtzENeSMa5Rn5c",
-    authDomain: "id-motorista.firebaseapp.com",
-    projectId: "id-motorista",
-    storageBucket: "id-motorista.appspot.com",
-    messagingSenderId: "522454116992",
-    appId: "1:522454116992:web:c2bd492c7d2483df8c5465"
+    apiKey: "AIzaSyDs6inXCvQiC53hz3hjTgtzENeSc",
+    authDomain: "ia.firebaseapp.com",
+    projectId: "ia",
+    storageBucket: "id-pspot.com",
+    messagingSenderId: "56992",
+    appId: "1:5224c7d2483df8c5465"
 };
 
 // Inicializa os serviços do Firebase
