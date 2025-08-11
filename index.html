@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Controle - Tocantins Aviação</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="login-div">
+        <div class="login-card">
+            <img src="assets/logo.jpg" alt="Logo Tocantins Aviação Agrícola" class="logo">
+            <h1>Painel de Controle</h1>
+            <p class="subtitle">Acesse para gerenciar o sistema.</p>
+            <form id="login-form">
+                <div class="input-group"><label for="login-email">Email</label><input type="email" id="login-email" required></div>
+                <div class="input-group"><label for="login-pass">Senha</label><input type="password" id="login-pass" required></div>
+                <p id="login-error" class="error-message"></p>
+                <button type="submit" id="login-btn">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="painel-div" style="display: none;">
+        
+        <nav id="sidebar">
+            <div class="sidebar-header">
+                <img src="assets/logo.jpg" alt="Logo" class="logo-sidebar">
+                <span class="sidebar-title">Tocantins Av.</span>
+            </div>
+
+            <ul class="menu-list">
+                <li><a href="#" class="menu-item active" data-view="dashboard"><span>🏠</span> <span class="menu-text">Dashboard</span></a></li>
+                
+                <li><a href="#" class="menu-item" data-view="lancamento"><span>➕</span> <span class="menu-text">Lançamento</span></a></li>
+                
+                <li class="menu-item-dropdown">
+                    <a href="#" class="menu-item has-submenu"><span>💰</span> <span class="menu-text">Financeiro</span> <span class="arrow">▼</span></a>
+                    <ul class="submenu">
+                        <li><a href="#" class="submenu-item" data-view="financeiro-contas">Contas a Pagar/Receber</a></li>
+                    </ul>
+                </li>
+                
+                <li class="menu-item-dropdown">
+                    <a href="#" class="menu-item has-submenu"><span>📊</span> <span class="menu-text">Relatórios</span> <span class="arrow">▼</span></a>
+                    <ul class="submenu">
+                        <li><a href="#" class="submenu-item" data-view="relatorios-servicos">Serviços</a></li>
+                    </ul>
+                </li>
+                
+                <li class="menu-item-dropdown">
+                    <a href="#" class="menu-item has-submenu"><span>⚙️</span> <span class="menu-text">Configurações</span> <span class="arrow">▼</span></a>
+                    <ul class="submenu">
+                        <li><a href="#" class="submenu-item" data-view="config-clientes">Clientes</a></li>
+                        <li><a href="#" class="submenu-item" data-view="config-pilotos">Pilotos</a></li>
+                        <li><a href="#" class="submenu-item" data-view="config-auxiliares">Auxiliares</a></li>
+                        <li><a href="#" class="submenu-item" data-view="config-aeronaves">Aeronaves</a></li>
+                        <li><a href="#" class="submenu-item" data-view="config-geral">Geral</a></li>
+                    </ul>
+                </li>
+            </ul>
+
+            <button id="sidebar-toggle"><span>⬅️</span> <span class="menu-text">Recolher</span></button>
+        </nav>
+
+        <div id="main-content-wrapper">
+            <header><span id="welcome-message"></span><button id="logout-btn">Sair <span>➜</span></button></header>
+            
+            <main id="main-content">
+                
+                <div id="view-dashboard" class="view active-view"><h1>Dashboard</h1><div class="dashboard-grid"><div class="card"><h2>Resumo Financeiro</h2><p>Em breve...</p></div><div class="card"><h2>Horas Voadas (Mês)</h2><p>Em breve...</p></div><div class="card card-large"><h2>Logs de Atividade (Tempo Real)</h2><ul id="logs-list"></ul></div></div></div>
+                
+                <div id="view-lancamento" class="view"><div class="card full-width-card"><h2>Lançamento de Relatório Operacional</h2><form id="form-lancamento"><fieldset><legend>Informações Gerais</legend><div class="form-row"><div class="input-group"><label for="lanc-num-relatorio">Nº do Relatório</label><input type="number" id="lanc-num-relatorio" required></div><div class="input-group"><label for="lanc-data">Data do Serviço</label><input type="date" id="lanc-data" required></div></div></fieldset><fieldset><legend>Dados do Cliente</legend><div class="input-group-with-button"><div class="input-group"><label for="lanc-cliente">Cliente</label><select id="lanc-cliente" required><option value="">-- Carregando... --</option></select></div><button type="button" id="open-client-modal-btn" class="add-btn" title="Adicionar Novo Cliente">+</button></div><div class="form-row"><div class="input-group"><label for="lanc-fazenda">Fazenda</label><input type="text" id="lanc-fazenda" required></div><div class="input-group"><label for="lanc-proprietario">Proprietário</label><input type="text" id="lanc-proprietario"></div><div class="input-group"><label for="lanc-gerente">Gerente</label><input type="text" id="lanc-gerente"></div></div><div class="form-row"><div class="input-group"><label for="lanc-cidade">Cidade</label><input type="text" id="lanc-cidade" required></div><div class="input-group"><label for="lanc-estado">Estado</label><select id="lanc-estado" required><option value="">-- Selecione --</option><option value="MA">Maranhão</option><option value="TO">Tocantins</option><option value="PI">Piauí</option></select></div></div></fieldset><fieldset><legend>Equipe e Aeronave</legend><div class="form-row"><div class="input-group"><label for="lanc-piloto">Piloto</label><select id="lanc-piloto" required><option value="">-- Carregando... --</option></select></div><div class="input-group"><label for="lanc-aeronave">Aeronave</label><select id="lanc-aeronave" required><option value="">-- Carregando... --</option></select></div></div><div class="form-row"><div class="input-group"><label for="lanc-auxiliar1">Auxiliar 1</label><select id="lanc-auxiliar1" required><option value="">-- Carregando... --</option></select></div><div class="input-group"><label for="lanc-auxiliar2">Auxiliar 2</label><select id="lanc-auxiliar2"><option value="">-- Nenhum --</option></select></div></div></fieldset><fieldset><legend>Controle de Horas</legend><p><strong>Horímetro de Trabalho</strong></p><div class="form-row"><div class="input-group"><label for="lanc-trab-inicial">Inicial</label><input type="number" step="0.1" id="lanc-trab-inicial"></div><div class="input-group"><label for="lanc-trab-final">Final</label><input type="number" step="0.1" id="lanc-trab-final"></div><div class="input-group-display"><label>Tempo de Trabalho</label><span id="display-tempo-trabalho">0.0h</span></div></div><p><strong>Horímetro de Translado</strong></p><div class="form-row"><div class="input-group"><label for="lanc-trans-ida-inicial">Ida (Inicial)</label><input type="number" step="0.1" id="lanc-trans-ida-inicial"></div><div class="input-group"><label for="lanc-trans-ida-final">Ida (Final)</label><input type="number" step="0.1" id="lanc-trans-ida-final"></div><div class="input-group-display"><label>Tempo de Ida</label><span id="display-tempo-ida">0.0h</span></div></div><div class="form-row"><div class="input-group"><label for="lanc-trans-volta-inicial">Volta (Inicial)</label><input type="number" step="0.1" id="lanc-trans-volta-inicial"></div><div class="input-group"><label for="lanc-trans-volta-final">Volta (Final)</label><input type="number" step="0.1" id="lanc-trans-volta-final"></div><div class="input-group-display"><label>Tempo de Volta</label><span id="display-tempo-volta">0.0h</span></div></div><div class="total-display"><h3>Total de Horas: <span id="display-total-horas">0.0h</span></h3></div></fieldset><fieldset><legend>Detalhes da Aplicação e Faturamento</legend><div class="form-row"><div class="input-group"><label for="lanc-cultura">Cultura Aplicada</label><select id="lanc-cultura"><option value="Pastagem">Pastagem</option><option value="Soja">Soja</option><option value="Milho">Milho</option><option value="Cana">Cana</option><option value="Banana">Banana</option></select></div><div class="input-group"><label for="lanc-tipo-aplicacao">Tipo de Aplicação</label><select id="lanc-tipo-aplicacao"><option value="Fungicida">Fungicida</option><option value="Herbicida">Herbicida</option><option value="Inseticida">Inseticida</option><option value="Adubação">Adubação</option><option value="Semeadura">Semeadura</option><option value="Pesticida">Pesticida</option></select></div></div><div class="form-row"><div class="input-group"><label for="lanc-faixa">Faixa (FX) em metros</label><input type="number" id="lanc-faixa"></div><div class="input-group"><label for="lanc-vazao">Vazão (Vz)</label><input type="number" id="lanc-vazao"></div><div class="input-group"><label for="lanc-vazao-unidade">Unidade de Vazão</label><select id="lanc-vazao-unidade"><option value="Lt/ha">Litros/ha</option><option value="kg/ha">kg/ha</option></select></div></div><div class="form-row"><div class="input-group"><label for="lanc-area">Área Aplicada (ha)</label><input type="number" step="0.01" id="lanc-area"></div><div class="input-group"><label for="lanc-tarifa">Tarifa (R$ por unidade)</label><input type="number" step="0.01" id="lanc-tarifa"></div></div><div class="total-display"><h3>Valor Total: <span id="display-valor-total">R$ 0,00</span></h3></div></fieldset><fieldset><legend>Observações</legend><div class="input-group"><textarea id="lanc-obs" rows="4"></textarea></div></fieldset><button type="submit">✅ Salvar Lançamento</button></form></div></div>
+                
+                <div id="view-financeiro-contas" class="view"><h1>Contas a Pagar/Receber</h1><p>Em breve...</p></div>
+                <div id="view-financeiro-comissoes" class="view"><h1>Controle de Comissões</h1><p>Em breve...</p></div>
+                <div id="view-relatorios-servicos" class="view"><h1>Relatório de Serviços</h1><p>Em breve...</p></div>
+
+                <div id="view-config-clientes" class="view"><div class="content-header"><h2>Gerenciamento de Clientes</h2><button id="show-cliente-modal-btn" class="btn-primary">Adicionar Cliente</button></div><div class="table-container"><table id="clientes-table"><thead><tr><th>Nome</th><th>Telefone</th><th>Email</th><th>Ações</th></tr></thead><tbody></tbody></table></div></div>
+                <div id="view-config-pilotos" class="view"><div class="content-header"><h2>Gerenciamento de Pilotos</h2><button id="show-piloto-modal-btn" class="btn-primary">Adicionar Piloto</button></div><div class="table-container"><table id="pilotos-table"><thead><tr><th>Nome</th><th>CPF</th><th>Telefone</th><th>Ações</th></tr></thead><tbody></tbody></table></div></div>
+                <div id="view-config-auxiliares" class="view"><div class="content-header"><h2>Gerenciamento de Auxiliares</h2><button id="show-auxiliar-modal-btn" class="btn-primary">Adicionar Auxiliar</button></div><div class="table-container"><table id="auxiliares-table"><thead><tr><th>Nome</th><th>CPF</th><th>Telefone</th><th>Ações</th></tr></thead><tbody></tbody></table></div></div>
+                <div id="view-config-aeronaves" class="view"><div class="content-header"><h2>Gerenciamento de Aeronaves</h2><button id="show-aeronave-modal-btn" class="btn-primary">Adicionar Aeronave</button></div><div class="table-container"><table id="aeronaves-table"><thead><tr><th>Prefixo</th><th>Modelo</th><th>Status</th><th>Ações</th></tr></thead><tbody></tbody></table></div></div>
+                <div id="view-config-geral" class="view"><div class="dashboard-grid"><div class="card"><h2>Adicionar Motorista</h2><form id="add-driver-form"><div class="input-group"><label for="driver-name">Nome</label><input type="text" id="driver-name" required></div><div class="input-group"><label for="driver-pass">Senha Numérica</label><input type="password" id="driver-pass" inputmode="numeric" required></div><div class="checkbox-group"><input type="checkbox" id="driver-admin"><label for="driver-admin">É um administrador de dispositivo?</label></div><button type="submit" id="add-driver-btn">Adicionar</button></form></div><div class="card"><h2>Motoristas Ativos</h2><ul id="drivers-list"></ul></div><div class="card"><h2>Cadastrar Novo Admin do Painel</h2><button id="open-register-admin-btn">Cadastrar Admin</button></div><div class="card"><h2>Atualização de Firmware (OTA)</h2><div class="input-group"><label for="firmware-file">Arquivo firmware.bin</label><input type="file" id="firmware-file" accept=".bin"></div><button id="upload-firmware-btn">Enviar Firmware</button><p id="upload-status" class="status-message"></p></div></div></div>
+
+            </main>
+        </div>
+    </div>
+
+    <div id="register-admin-modal" class="modal" style="display: none;"><div class="modal-content"><span class="close-btn" id="close-register-admin-btn">&times;</span><h2>Cadastrar Novo Administrador</h2><p>Este usuário terá acesso total a este painel web.</p><form id="register-admin-form"><div class="input-group"><label for="register-email">Email do Novo Admin</label><input type="email" id="register-email" required></div><div class="input-group"><label for="register-pass">Senha</label><input type="password" id="register-pass" required></div><button type="submit">Cadastrar</button></form></div></div>
+    <div id="add-client-modal" class="modal" style="display: none;"><div class="modal-content"><span class="close-btn" id="close-client-modal-btn">&times;</span><h2>Cadastrar Novo Cliente</h2><form id="add-client-form"><div class="input-group"><label for="new-client-name">Nome do Cliente</label><input type="text" id="new-client-name" required></div><button type="submit" id="save-new-client-btn">Salvar Cliente</button></form></div></div>
+    <div id="config-modal" class="modal" style="display: none;"><div class="modal-content"><span class="close-btn" id="close-config-modal-btn">&times;</span><h2 id="config-modal-title"></h2><form id="config-modal-form"><input type="hidden" id="config-modal-edit-id"><div id="config-modal-body"></div><button type="submit" id="config-modal-save-btn">Salvar</button></form></div></div>
+    <div id="spinner" class="spinner-overlay" style="display: none;"><div class="spinner"></div></div>
+    
+    <script type="module" src="main.js"></script>
+</body>
+</html>

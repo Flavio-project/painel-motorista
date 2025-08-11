@@ -1,0 +1,120 @@
+/* ===================================================================
+   ARQUIVO DE ESTILOS GERAL (style.css)
+   Este arquivo contém todos os estilos para o painel, desde o login
+   até o novo layout com menu lateral, tabelas e modais.
+   =================================================================== */
+
+/* -------------------- Reset Básico e Fontes -------------------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; background-color: #1a1a2e; color: #e0e0e0; }
+
+/* -------------------- Tela de Login -------------------- */
+#login-div { width: 100%; height: 100vh; display: flex; justify-content: center; align-items: center; background: linear-gradient(45deg, #16222A, #3A6073); }
+.login-card { background-color: #1f2a40; padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); width: 100%; max-width: 400px; text-align: center; border-top: 4px solid #00c6a7; }
+.logo { width: 80px; height: 80px; border-radius: 50%; margin-bottom: 20px; border: 2px solid #00c6a7; }
+h1 { color: #ffffff; margin-bottom: 5px; }
+.subtitle { color: #a0a0b0; margin-bottom: 30px; }
+.input-group { margin-bottom: 20px; text-align: left; flex-grow: 1; }
+.input-group label { display: block; margin-bottom: 8px; font-weight: 500; color: #c0c0d0; }
+input[type="email"], input[type="password"], input[type="text"], input[type="file"], input[type="number"], input[type="date"], input[type="tel"], select, textarea { width: 100%; padding: 12px; border: 1px solid #3a4a69; background-color: #2a3952; border-radius: 8px; color: #e0e0e0; font-size: 16px; font-family: 'Poppins', sans-serif; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: #00c6a7; box-shadow: 0 0 0 3px rgba(0, 198, 167, 0.2); }
+button { width: 100%; padding: 15px; border: none; background-color: #00c6a7; color: #ffffff; font-size: 16px; font-weight: 700; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease, transform 0.1s ease; }
+button:hover { background-color: #00a58d; }
+button:active { transform: scale(0.98); }
+button:disabled { background-color: #555; cursor: not-allowed; }
+.error-message { color: #ff6b6b; margin-top: -10px; margin-bottom: 15px; min-height: 20px; }
+
+/* -------------------- Nova Estrutura do Painel -------------------- */
+#painel-div { display: flex; width: 100%; height: 100vh; }
+
+/* 1. SIDEBAR (MENU LATERAL) */
+#sidebar { width: 260px; background-color: #1f2a40; display: flex; flex-direction: column; transition: width 0.3s ease; border-right: 1px solid #3a4a69; z-index: 10; }
+.sidebar-header { padding: 20px; display: flex; align-items: center; gap: 15px; border-bottom: 1px solid #3a4a69; min-height: 71px; }
+.logo-sidebar { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; }
+.sidebar-title { font-size: 20px; font-weight: 700; white-space: nowrap; }
+.menu-list { list-style: none; flex-grow: 1; padding-top: 10px; }
+.menu-item { display: flex; align-items: center; gap: 15px; padding: 15px 20px; color: #c0c0d0; text-decoration: none; font-weight: 500; white-space: nowrap; border-left: 3px solid transparent; }
+.menu-item span:first-child { font-size: 20px; }
+.menu-item:hover { background-color: #2a3952; color: #ffffff; }
+.menu-item.active { color: #00c6a7; border-left-color: #00c6a7; }
+#sidebar-toggle { background: #3a4a69; border: none; color: white; padding: 15px 0; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+#sidebar-toggle:hover { background: #00c6a7; }
+#sidebar-toggle span:first-child { transition: transform 0.3s ease; }
+
+/* Estilo da Sidebar Recolhida */
+#sidebar.collapsed { width: 80px; }
+#sidebar.collapsed .sidebar-title, #sidebar.collapsed .menu-text { display: none; }
+#sidebar.collapsed .menu-item { justify-content: center; }
+#sidebar.collapsed #sidebar-toggle span:first-child { transform: rotate(180deg); }
+
+/* Estilos para o Menu Dropdown (Acordeão) */
+.menu-item-dropdown { overflow: hidden; }
+.menu-item.has-submenu { position: relative; }
+.arrow { margin-left: auto; transition: transform 0.3s ease; font-size: 12px; }
+.menu-item-dropdown.open > .has-submenu .arrow { transform: rotate(180deg); }
+.menu-item-dropdown.open > .has-submenu { background-color: #161e31; }
+.submenu { list-style: none; background-color: #161e31; max-height: 0; transition: max-height 0.4s ease-in-out; }
+.menu-item-dropdown.open > .submenu { max-height: 500px; /* Um valor alto o suficiente para caber os itens */ }
+.submenu-item { display: block; padding: 12px 20px 12px 50px; /* Indentação para item de sub-menu */ color: #a0a0b0; text-decoration: none; white-space: nowrap; }
+.submenu-item:hover { background-color: #2a3952; color: #ffffff; }
+.submenu-item.active { color: #00c6a7; font-weight: bold; }
+
+/* 2. ÁREA DE CONTEÚDO PRINCIPAL */
+#main-content-wrapper { flex-grow: 1; display: flex; flex-direction: column; height: 100vh; overflow-x: hidden; }
+header { background-color: #1f2a40; padding: 0 30px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.3); height: 71px; border-bottom: 1px solid #3a4a69; flex-shrink: 0; }
+#welcome-message { font-weight: 500; }
+#logout-btn { width: auto; padding: 8px 15px; background-color: #e74c3c; display: flex; align-items: center; gap: 8px; }
+#logout-btn:hover { background-color: #c0392b; }
+#main-content { flex-grow: 1; padding: 20px; overflow-y: auto; }
+.view { display: none; }
+.view.active-view { display: block; animation: fadeIn 0.5s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* -------------------- ESTILOS DOS CARDS E FORMULÁRIOS -------------------- */
+.dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; }
+.card { background-color: #1f2a40; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+.card.card-large { grid-column: span 2; }
+.card.full-width-card { width: 100%; }
+.card h2 { border-bottom: 2px solid #00c6a7; padding-bottom: 10px; margin-bottom: 20px; }
+#logs-list, #drivers-list { list-style: none; max-height: 300px; overflow-y: auto; }
+#logs-list li, #drivers-list li { background-color: #2a3952; padding: 10px 15px; border-radius: 6px; margin-bottom: 8px; }
+#drivers-list li { display: flex; justify-content: space-between; align-items: center; }
+.delete-btn { background: transparent; border: none; color: #ff6b6b; cursor: pointer; font-weight: bold; font-size: 20px; padding: 5px; }
+.checkbox-group { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+
+/* Estilos específicos do Formulário de Lançamento */
+fieldset { border: 1px solid #3a4a69; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+legend { padding: 0 10px; color: #00c6a7; font-weight: 500; }
+.form-row { display: flex; gap: 20px; flex-wrap: wrap; }
+.form-row .input-group { min-width: 200px; }
+.input-group-with-button { display: flex; align-items: flex-end; gap: 10px; }
+.add-btn { width: 45px; height: 45px; flex-shrink: 0; font-size: 24px; padding: 0; margin-bottom: 20px; }
+.input-group-display { padding-top: 25px; }
+.input-group-display label { font-size: 14px; color: #a0a0b0; }
+.input-group-display span, .total-display span { font-size: 1.2em; font-weight: bold; color: #ffffff; }
+.total-display { text-align: right; margin-top: 15px; color: #00c6a7; }
+
+/* Estilos para a Tela de Configurações */
+.content-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.btn-primary { width: auto; padding: 10px 20px; }
+.table-container { overflow-x: auto; background-color: #1f2a40; border-radius: 8px; padding: 10px; }
+table { width: 100%; border-collapse: collapse; color: #e0e0e0; }
+th, td { padding: 15px; text-align: left; border-bottom: 1px solid #3a4a69; }
+th { font-weight: 700; color: #00c6a7; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background-color: #2a3952; }
+.actions-cell { white-space: nowrap; }
+.actions-cell button { width: auto; padding: 5px 10px; margin-right: 5px; font-size: 12px; }
+.btn-edit { background-color: #3498db; }
+.btn-edit:hover { background-color: #2980b9; }
+.btn-delete { background-color: #e74c3c; }
+.btn-delete:hover { background-color: #c0392b; }
+#config-modal-body .input-group { margin-bottom: 15px; }
+
+/* -------------------- MODAL E SPINNER -------------------- */
+.modal { position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.7); display: flex; justify-content: center; align-items: center; }
+.modal-content { background-color: #1f2a40; padding: 30px; border-radius: 12px; width: 90%; max-width: 500px; position: relative; border-top: 4px solid #00c6a7; }
+.close-btn { position: absolute; top: 15px; right: 20px; color: #aaa; font-size: 28px; font-weight: bold; cursor: pointer; }
+.spinner-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); display: flex; justify-content: center; align-items: center; z-index: 9999; }
+.spinner { border: 8px solid #3a4a69; border-top: 8px solid #00c6a7; border-radius: 50%; width: 60px; height: 60px; animation: spin 1s linear infinite; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
